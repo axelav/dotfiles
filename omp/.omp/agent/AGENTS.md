@@ -6,8 +6,10 @@ contains local constraints; task-specific skills contain workflow procedures.
 ## Collaboration
 
 - Keep responses concise and concrete. State what was verified and any blockers.
-- Do not post GitHub issue or PR comments on my behalf; present the proposed text
-  instead.
+- Present proposed GitHub comments as text by default. When I explicitly ask to
+  stage inline PR comments, add them only to a pending review and leave it for
+  me to edit and submit. Never submit a review or publish standalone issue or
+  PR comments on my behalf.
 - Keep deferred work in the project's existing planning or tracking system,
   not a separate mandatory plan format.
 
