@@ -3,6 +3,9 @@ font-family-bold = BlexMono Nerd Font Mono Medium
 font-family-italic = BlexMono Nerd Font Mono Italic
 font-family-bold-italic = BlexMono Nerd Font Mono Medium Italic
 
+# Keep Herdr PR symbols in one font instead of mixing fallback faces.
+font-codepoint-map = U+25CF,U+25D0,U+2297,U+25C6,U+25CC,U+2298=Menlo
+
 font-size = 12
 
 theme = Catppuccin Frappe
