@@ -15,6 +15,27 @@ Use `stow` to install symlinks to your dotfiles:
 
 `stow git gpg <...> --verbose`
 
+### Keep macOS awake at login
+
+From this checkout, install the optional per-user LaunchAgent:
+
+```sh
+stow --no-folding --target="$HOME" caffeinate --verbose
+```
+
+The agent runs `/usr/bin/caffeinate -di` at graphical login, preventing display
+sleep and system idle sleep. `RunAtLoad` starts it once when loaded; it is not
+restarted if it exits. To start it now and check its power assertions:
+
+```sh
+launchctl bootstrap "gui/$(id -u)" "$HOME/Library/LaunchAgents/local.caffeinate.plist"
+pmset -g assertions
+```
+
+To stop it until the next login, run
+`launchctl bootout "gui/$(id -u)/local.caffeinate"`. To remove it from future
+logins as well, run `stow -D --no-folding --target="$HOME" caffeinate`.
+
 ### mise trust for Herdr worktrees
 
 Install the managed mise config with `stow mise --verbose` after reconciling
