@@ -62,8 +62,26 @@ Use one session line with the supplied set count, duration, HR, and `[Garmin](�
 
 Bare rep counts are totals; no explanatory line. Only use `3 × 10` for explicitly known uniform sets, or `10, 8, 8` for explicitly known uneven sets. Do not divide totals by the set count. For changes within a movement, record each known load and its reps on one line, e.g. `Swings — [[28 kg]] · 60 reps + [[24 kg]] · 40 reps`. Keep `per side` when specified. Record known weights per movement, even if repeated. Don't assume an unspecified weight, set count, or rep count or use Garmin calorie/duration data to infer reps. A link without reps is enough to log a known kettlebell session; omit the movement list when not supplied.
 
-### Bicycle and motocross/enduro
+### Enduro
 
-Use the existing ride format: `#### [[bicycle]]`, `#### [[enduro]]`, or `#### [[Motocross]]`, followed by one bullet per metric. Use `- hr:: 120 / 150`, `- distance:: 3.00 mi`, `- time:: 28:00`, and `- url:: <https://connect.garmin.com/app/activity/ACTIVITY_ID>` as the pattern. For bicycle rides, add `cadence::` (rpm) or `power::` (watts) when reported, and `#zwift` only when identified as Zwift. For moto rides, add `location::` when known, preferring a user-supplied location. Keep named events or routes if supplied; don't infer them from a GPS start point. No rep fields for these rides.
+Follow Kaizen's `templates/enduro.md`: one `#### [[enduro]]` block per Garmin recording under `### training`, including when a qualifier, moto, or other stage has its own recording on the same day. Keep a known event (as its existing wikilink when available), route, stage or day label on the heading. Append `(incomplete)` only when the ride or recording is known to be incomplete; don't infer it from missing data.
+
+Use these fields in order, substituting known values and omitting unknown fields except the Garmin URL:
+
+```md
+#### [[enduro]]
+
+- location:: PLACE
+- hr:: AVG / PEAK
+- distance:: MILES mi
+- time:: H:MM:SS
+- url:: <https://connect.garmin.com/app/activity/ACTIVITY_ID>
+```
+
+Prefer a user-supplied location to Garmin's location name. Preserve any explicit `~` for estimated values. Use Garmin Connect for new entries; don't replace links in historical entries just to standardize the provider. No rep fields.
+
+### Bicycle and track motocross
+
+Use `#### [[bicycle]]` or `#### [[Motocross]]`, followed by `hr::`, `distance::`, `time::`, and `url::` bullets for the known ride metrics and canonical Garmin link. For bicycle rides, add `cadence::` (rpm) or `power::` (watts) when reported, and `#zwift` only when identified as Zwift. For track motocross, add `location::` when known, preferring a user-supplied location. Keep named events or routes if supplied; don't infer them from a GPS start point. No rep fields for these rides.
 
 Only change the intended journal entry. Do not commit, push, run the cron wrapper, or change anything in Garmin Connect. Report the note path and whether you added, updated, or found the activity already logged.
