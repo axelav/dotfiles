@@ -64,21 +64,19 @@ Bare rep counts are totals; no explanatory line. Only use `3 × 10` for explicit
 
 ### Enduro
 
-Follow Kaizen's `templates/enduro.md`: one `#### [[enduro]]` block per Garmin recording under `### training`, including when a qualifier, moto, or other stage has its own recording on the same day. Keep a known event (as its existing wikilink when available), route, stage or day label on the heading. Append `(incomplete)` only when the ride or recording is known to be incomplete; don't infer it from missing data.
+Follow Kaizen's `templates/enduro.md`: one `#### [[enduro]]` block per ride under `### training`. Keep known event, route, stage, or day labels in the heading, using an existing event wikilink when available. Append `(incomplete)` only when the ride or recording is known to be incomplete. Give separately logged qualifiers, motos, and other stages their own blocks.
 
-Use these fields in order, substituting known values and omitting unknown fields except the Garmin URL:
+Write one summary line in this order: location, distance, duration, heart rate, activity links. Replace the placeholders below with known values and omit unknown metrics and their separators; keep the activity link. Don't use `::` fields.
 
 ```md
 #### [[enduro]]
 
-- location:: PLACE
-- hr:: AVG / PEAK
-- distance:: MILES mi
-- time:: H:MM:SS
-- url:: <https://connect.garmin.com/app/activity/ACTIVITY_ID>
+Location · Distance · Duration · HR avg / peak · [Garmin](https://connect.garmin.com/app/activity/ACTIVITY_ID)
 ```
 
-Prefer a user-supplied location to Garmin's location name. Preserve any explicit `~` for estimated values. Use Garmin Connect for new entries; don't replace links in historical entries just to standardize the provider. No rep fields.
+When updating an existing entry, preserve its location text and wikilinks as written unless the user corrects them. For new entries, prefer the user's location to Garmin's and don't create new place links. Preserve `~` estimates and HR annotations. Use Garmin Connect for new recordings; keep historical links and their original providers.
+
+When the user identifies multiple recordings as one combined ride, keep one block and put the links at the end in source order, separated by ` / `. Number repeated provider labels (`Garmin 1`, `Garmin 2`). Check each activity ID for duplicates. Use only known combined metrics; don't treat one recording's metrics as the total. No rep fields.
 
 ### Bicycle and track motocross
 
