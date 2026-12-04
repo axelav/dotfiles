@@ -49,9 +49,9 @@ See [mise's trust-by-path documentation](https://mise.jdx.dev/security.html#trus
 ### Personal agent skills
 
 `agent-skills` tracks `personal-software-workflow`, `pr-review`,
-`pr-review-comments`, `branch-review`, `branch-closeout`, and `music-picker`,
-including their supporting files and agent metadata. Third-party and other
-agent-managed skills remain externally installed.
+`pr-review-comments`, `branch-review`, `branch-closeout`, `music-picker`, and
+`log-garmin-activity`, including their supporting files and agent metadata.
+Third-party and other agent-managed skills remain externally installed.
 Install the package from this checkout with an explicit home target:
 
 ```sh
