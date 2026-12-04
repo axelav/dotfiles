@@ -393,10 +393,15 @@ require("lazy").setup({
     --   - Visual: Select text, then gsai
     --   - Normal: gsaiwi (word), gsai$ (to end of line)
     --
+    -- Wikilink (w):
+    --   - Visual: Select text, then gsaw
+    --   - Normal: gsaiww (word)
+    --
     --   Delete/Replace:
     --   - Delete strikethrough: gsds
     --   - Delete bold: gsdb
     --   - Delete italic: gsdi
+    --   - Delete wikilink: gsdw
     --   - Replace: gsrs<new>, gsrb<new>, gsri<new>
     --
     --   Quick reference:
@@ -436,6 +441,11 @@ require("lazy").setup({
               left = "[",
               right = "]()",
             },
+          },
+          -- Wikilink
+          w = {
+            input = { "%[%[().-()%]%]" },
+            output = { left = "[[", right = "]]" },
           },
         },
       },
