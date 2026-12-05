@@ -35,7 +35,8 @@ advisor:
   enabled: true
   maxNotesPerUpdate: 2
 codexResets:
-  autoRedeem: "yes"
+  autoRedeem5h: "yes"
+  autoRedeemWeekly: "yes"
 update:
   auto: true
 retry:
@@ -43,3 +44,5 @@ retry:
   fallbackChains:
     openai-codex/*:
       - openai/*
+display:
+  showTokenUsage: true
