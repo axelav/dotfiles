@@ -158,6 +158,16 @@ require("lazy").setup({
             -- Pin to the cargo-installed build so a local patched version is picked up
             -- instead of Mason's. Revert this once the upstream fix lands.
             cmd = { vim.fn.expand("~/.cargo/bin/markdown-oxide") },
+            keys = {
+              {
+                "K",
+                function()
+                  require("config.markdown_oxide_hover").hover({ before = 0, after = 4 })
+                end,
+                desc = "Hover with block context",
+                has = "hover",
+              },
+            },
             -- Ensure that dynamicRegistration is enabled! This allows the LS to take into account actions like the
             -- Create Unresolved File code action, resolving completions for unindexed code blocks, ...
             capabilities = {
