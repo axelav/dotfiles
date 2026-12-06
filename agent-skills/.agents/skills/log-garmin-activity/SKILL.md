@@ -78,8 +78,16 @@ When updating an existing entry, preserve its location text and wikilinks as wri
 
 When the user identifies multiple recordings as one combined ride, keep one block and put the links at the end in source order, separated by ` / `. Number repeated provider labels (`Garmin 1`, `Garmin 2`). Check each activity ID for duplicates. Use only known combined metrics; don't treat one recording's metrics as the total. No rep fields.
 
-### Bicycle and track motocross
+### Bicycle
 
-Use `#### [[bicycle]]` or `#### [[Motocross]]`, followed by `hr::`, `distance::`, `time::`, and `url::` bullets for the known ride metrics and canonical Garmin link. For bicycle rides, add `cadence::` (rpm) or `power::` (watts) when reported, and `#zwift` only when identified as Zwift. For track motocross, add `location::` when known, preferring a user-supplied location. Keep named events or routes if supplied; don't infer them from a GPS start point. No rep fields for these rides.
+Follow Kaizen's `templates/bicycle.md`: one `#### [[bicycle]]` block per ride under `### training`. Write one summary line in this order: distance, duration, heart rate, cadence, power, and the canonical `[Garmin](…)` link. Omit absent metrics and their separators; keep the link. Don't use `::` fields. Leave older entries in their existing format unless explicitly asked to reformat them.
+
+When reported, use `Cadence 85 / 102 rpm` and `Power 180 / 420 W` (average / peak). If only one value is available, label it `avg` or `peak`, e.g. `Power avg 180 W`.
+
+Keep a known event or route name in the heading; don't use a generic Garmin activity title or infer a route from the GPS start point. Add `#zwift` to the heading only when the ride is identified as Zwift.
+
+### Track motocross
+
+Use `#### [[Motocross]]`, followed by `hr::`, `distance::`, `time::`, and `url::` bullets for the known ride metrics and canonical Garmin link. Add `location::` when known, preferring a user-supplied location. Keep named events or routes if supplied; don't infer them from a GPS start point. No rep fields.
 
 Only change the intended journal entry. Do not commit, push, run the cron wrapper, or change anything in Garmin Connect. Report the note path and whether you added, updated, or found the activity already logged.
