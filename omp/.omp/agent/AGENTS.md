@@ -22,8 +22,13 @@ contains local constraints; task-specific skills contain workflow procedures.
   request. Sign every commit.
 - Use concise, lowercase Conventional Commit messages: `type(scope): description`.
 - Default to Rust for new CLI tools and favor it for new projects generally.
-  Prefer the Tokio ecosystem where it fits: Tokio for async I/O,
-  [Topcoat](https://github.com/tokio-rs/topcoat) for full-stack web apps, and
-  [Toasty](https://github.com/tokio-rs/toasty) when an async ORM is useful.
+  Prefer Tokio when async I/O is needed.
+- For long-lived Rust web apps, favor mature, actively maintained components.
+  Start with Axum, Askama for server-rendered UI, and PostgreSQL when a server
+  database fits. Prefer SQLx for direct SQL or Diesel when an ORM is useful.
+  Keep business logic independent of the UI and version database migrations.
+  Consider [Topcoat](https://github.com/tokio-rs/topcoat) and
+  [Toasty](https://github.com/tokio-rs/toasty) when their benefits justify the
+  upgrade and migration risks; neither is a default for long-lived apps.
 - Prefer pnpm for new Node.js projects. In existing projects, use the established
   package manager and lockfile.
