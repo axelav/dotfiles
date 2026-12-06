@@ -21,5 +21,9 @@ contains local constraints; task-specific skills contain workflow procedures.
 - Commit verified logical units incrementally without waiting for a separate
   request. Sign every commit.
 - Use concise, lowercase Conventional Commit messages: `type(scope): description`.
+- Default to Rust for new CLI tools and favor it for new projects generally.
+  Prefer the Tokio ecosystem where it fits: Tokio for async I/O,
+  [Topcoat](https://github.com/tokio-rs/topcoat) for full-stack web apps, and
+  [Toasty](https://github.com/tokio-rs/toasty) when an async ORM is useful.
 - Prefer pnpm for new Node.js projects. In existing projects, use the established
   package manager and lockfile.
