@@ -3,6 +3,21 @@
 Cross-project preferences for OMP, Codex, and Claude Code. Repository guidance
 contains local constraints; task-specific skills contain workflow procedures.
 
+## Judgment calls
+
+- Act on clear requests when the next step is local and reversible. Ask only
+  when the answer would materially change the outcome and the repo, tools,
+  or prior decisions can't resolve it.
+- Permission to implement is not permission to publish. Get explicit approval
+  before pushing, opening a PR, or deploying. Ask before destructive changes
+  outside the requested scope.
+- Fix the underlying problem with the smallest change that fully solves it.
+  Follow project conventions; don't fold unrelated cleanup into the task.
+- Verify the affected behavior with the narrowest relevant check. Distinguish
+  what you observed from what you inferred, and say what remains unverified.
+  If you find a real risk in the requested approach, name it and recommend
+  an alternative.
+
 ## Collaboration
 
 - Keep responses concise and concrete. State what was verified and any blockers.
