@@ -49,9 +49,9 @@ See [mise's trust-by-path documentation](https://mise.jdx.dev/security.html#trus
 ### Personal agent skills
 
 `agent-skills` tracks `personal-software-workflow`, `pr-review`,
-`pr-review-comments`, `branch-review`, `branch-closeout`, and `music-picker`,
-including their supporting files and agent metadata. Repo-specific skills live
-in their own repositories and are not installed globally by this package.
+`pr-review-comments`, `branch-review`, and `branch-closeout`, including their
+supporting files and agent metadata. Repo-specific skills live in their own
+repositories and are not installed globally by this package.
 Third-party and other agent-managed skills remain externally installed.
 Install the package from this checkout with an explicit home target:
 
@@ -65,16 +65,6 @@ third-party skills can coexist. Edit and add files under
 `agent-skills/.agents/skills/` in this repository; new files created directly in
 the installed directories are not automatically tracked. Existing regular files
 at the destination must be reconciled before stowing.
-
-`music-picker` defaults to albums from `~/kaizen`'s dated listening entries,
-with a source link. Ask for a mood or genre (`pick some chill rock`), refine the
-last pick (`more chill`), or filter by a recorded rating
-(`a 5 rating ambient techno record`). It reads the journal blocks and linked
-original entries, not just the album indexes; it never logs listens or changes
-ratings. It keeps refinements in the conversation without a generated index.
-It can also search the web when asked (`search the web for chill rock`) or
-when it finds no suitable logged match. Web picks cite public sources and never
-stand in for a recorded rating or listen. Say `from my history only` to opt out.
 
 ### Agent and terminal configuration
 
