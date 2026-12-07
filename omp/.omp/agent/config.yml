@@ -22,6 +22,7 @@ statusLine:
   compactThinkingLevel: false
   transparent: false
   sessionAccent: true
+  showHookStatus: true
 memory:
   backend: local
 autolearn:
@@ -29,11 +30,14 @@ autolearn:
 tui:
   tight: true
   scrollbackRebuild: true
+  vimMode: true
 composer:
   shape: band
+  providerIcon: false
 advisor:
   enabled: true
   maxNotesPerUpdate: 2
+  syncBacklog: "off"
 codexResets:
   autoRedeem5h: "yes"
   autoRedeemWeekly: "yes"
@@ -46,3 +50,7 @@ retry:
       - openai/*
 display:
   showTokenUsage: true
+hideThinkingBlock: false
+steeringMode: one-at-a-time
+compaction:
+  experimentalContextManagement: true
