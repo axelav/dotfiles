@@ -33,9 +33,9 @@ Route repository-owned work to its repository project, conventionally named afte
 1. Read the full specification and relevant existing tasks, relationships, and handoffs. Check the intended project for duplicates, and use `--all-projects` to find related or duplicate work in shared and other repository projects. Inspect affected-repository context rather than treating every ready task in `software` as this repo's work.
 2. Propose complete, independently verifiable vertical slices. Give each a title, delivered behavior, and only the blockers that genuinely gate it. Keep code deliverables distinct from live deployment or other operational acceptance gates.
 3. Present the numbered breakdown and ask for approval of granularity and blocking edges. Ticket creation requires the user's request or an approved breakdown; a request to inspect or recommend work is read-only.
-4. Publish approved tickets in blocker-first order with self-contained scope, acceptance criteria, affected repositories, specification links, and blocker references. Use the repository's triage-label mapping and the CLI's actual lifecycle statuses; a readiness label is not a status or proof that blockers are resolved.
+4. Publish approved tickets in blocker-first order with self-contained scope, acceptance criteria, affected repositories, specification links, and blocker references. Set an explicit priority on every new implementation ticket: honor the user's requested priority, otherwise default to `medium` unless the ticket warrants a higher or lower priority. Use the repository's triage-label mapping and the CLI's actual lifecycle statuses; a readiness label is not a status or proof that blockers are resolved.
 5. Use native dependencies for execution order. Use epics only for grouping, within Aven's workspace/project constraints; epic membership alone never establishes a blocker. Preserve existing parent specifications and unrelated epics unless the user explicitly requests changes.
-6. Read back task context and the ready frontier. Verify scope, labels, epic membership, native blocker direction, and agreement between described and stored blockers. Report the created references and the next runnable slice. Planning completion does not complete an implementation ticket or feature epic.
+6. Read back task context and the ready frontier. Verify scope, labels, priority, epic membership, native blocker direction, and agreement between described and stored blockers. Report the created references and recommend the next runnable slice using the selection rule below. Planning completion does not complete an implementation ticket or feature epic.
 
 ## Implement a selected task
 
@@ -51,7 +51,7 @@ Route repository-owned work to its repository project, conventionally named afte
 
 - Honor the request's scope: inspect and recommend without changing tasks or starting implementation unless asked.
 - Reload current context rather than trusting an earlier chat's status. Work can finish or change in another session.
-- Choose among open, unblocked tasks in the intended repository/feature; distinguish another session's active work from available work.
+- Choose among open, unblocked tasks in the intended repository/feature; distinguish another session's active work from available work. Among available tasks, recommend the highest-priority one unless the user specifies a different order.
 - Return the task reference, why it is runnable, and the concrete next action. A fresh session must be able to continue from the task and its durable notes without this conversation.
 
 ## Aven privacy and portability
