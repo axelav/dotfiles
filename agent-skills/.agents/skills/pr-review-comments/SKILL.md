@@ -1,12 +1,14 @@
 ---
 name: pr-review-comments
-description: Turn a completed pr-review report into draft GitHub comments anchored to verified file/line locations, plus mentions for human decisions. Use after /pr-review when the user wants draft comments, file/line numbers for findings, or wording for human decisions. Never posts.
+description: Draft GitHub comments from a completed pr-review report and verify their anchors. Stage inline comments on explicit request. Submit a pending review only after explicit user confirmation of the exact submission.
 argument-hint: "[PR URL or number] [finding numbers]"
 ---
 
 # PR review comments
 
-Follow-up to `pr-review`. Convert its actionable findings and human decisions into comments the user can paste into GitHub. This skill is read-only: it never posts comments, submits reviews, replies to or resolves threads, or edits code. The user posts everything themselves.
+Follow-up to `pr-review`. By default, return copy-ready comments without changing anything on GitHub. Stage inline comments only on explicit request, and submit only through the confirmation step below. Never post standalone comments or replies, resolve threads, or edit code.
+
+If the user asks to submit an existing pending review, go directly to step 5. No `pr-review` report is needed for that path.
 
 ## 1. Locate the review
 
@@ -83,3 +85,9 @@ Reviewed HEAD: `<sha>` (<current | moved to `<sha>`>)
 ````
 
 Fence each body so it copies cleanly. Permalinks use `https://github.com/<owner>/<repo>/blob/<head-sha>/<path>#L<start>[-L<end>]`. Omit empty sections.
+
+## 5. Stage or submit only on request
+
+- **Stage:** Only on explicit request, add the requested inline drafts to a pending review. When creating it via the GitHub API, omit `event` so it stays `PENDING`. Do not replace unrelated drafts or publish a comment as a fallback. Verify the review is pending and report what was staged.
+- **Preview and confirm:** If asked to submit, find the pending review on the target PR for the authenticated reviewer. Read its body and all its comments from GitHub, not from the draft in chat. Show the PR, every comment with its location, the exact summary to be submitted (or that it is empty), and the intended action (`Comment` or `Request changes`). Ask the user to confirm that exact submission. The initial request, silence, and approval to draft or stage do not count.
+- **Submit:** Only after an explicit affirmative answer, recheck that the PR HEAD and pending review still match the preview. If either changed, do not submit; show the updated preview and ask again. Submit that same review ID using `POST /repos/{owner}/{repo}/pulls/{number}/reviews/{review_id}/events` with the confirmed `event` (`COMMENT` or `REQUEST_CHANGES`) and body. Verify GitHub reports the expected submitted state before reporting success. If the pending review or its full contents cannot be verified, do not submit or fall back to another posting method.

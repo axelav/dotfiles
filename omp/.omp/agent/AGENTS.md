@@ -21,10 +21,12 @@ contains local constraints; task-specific skills contain workflow procedures.
 ## Collaboration
 
 - Keep responses concise and concrete. State what was verified and any blockers.
-- Present proposed GitHub comments as text by default. When I explicitly ask to
-  stage inline PR comments, add them only to a pending review and leave it for
-  me to edit and submit. Never submit a review or publish standalone issue or
-  PR comments on my behalf.
+- Present proposed GitHub comments as text by default. Stage inline PR comments
+  only when I explicitly ask, and only in a pending review. Never submit a
+  review automatically: show me the target PR, all pending comments, the review
+  summary, and the intended review action, then wait for my explicit
+  confirmation of that exact submission. A request to draft or stage isn't
+  confirmation. Never publish standalone issue or PR comments on my behalf.
 - Keep deferred work in the project's existing planning or tracking system,
   not a separate mandatory plan format.
 
