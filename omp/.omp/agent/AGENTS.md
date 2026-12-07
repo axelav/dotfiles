@@ -27,6 +27,9 @@ contains local constraints; task-specific skills contain workflow procedures.
   summary, and the intended review action, then wait for my explicit
   confirmation of that exact submission. A request to draft or stage isn't
   confirmation. Never publish standalone issue or PR comments on my behalf.
+- Merge GitHub PRs only with my explicit approval. When authorized, default to
+  Squash and merge (`gh pr merge --squash`). If repository policy requires a
+  different method, ask before using it.
 - Keep deferred work in the project's existing planning or tracking system,
   not a separate mandatory plan format.
 
