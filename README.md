@@ -49,8 +49,8 @@ See [mise's trust-by-path documentation](https://mise.jdx.dev/security.html#trus
 ### Personal agent skills
 
 `agent-skills` tracks `personal-software-workflow`, `pr-review`,
-`pr-review-comments`, `branch-review`, and `branch-closeout`, including their
-supporting files and agent metadata. Repo-specific skills live in their own
+`pr-review-comments`, `branch-review`, `branch-closeout`, and `draft-pr`,
+including their supporting files and agent metadata. Repo-specific skills live in their own
 repositories and are not installed globally by this package.
 Third-party and other agent-managed skills remain externally installed.
 Install the package from this checkout with an explicit home target:
