@@ -2,7 +2,7 @@
 name: branch-closeout
 description: Independently review a completed branch, fix proven issues, verify behavior, commit and push scoped changes, create a draft PR, and wait for exact-head CI.
 disable-model-invocation: true
-argument-hint: "[base ref] [Jira key/spec] [--local-only | --ci-first | --no-wait]"
+argument-hint: "[base ref] [issue key/spec] [--local-only | --ci-first | --no-wait]"
 ---
 
 # Branch Closeout
@@ -49,7 +49,7 @@ After the third repair round, still perform final verification and fresh review.
 
 ## 4. Publish and watch
 
-In `--local-only`, finish with local evidence and remaining decisions; do not call the publishing path. Otherwise read and execute [../draft-pr/SKILL.md](../draft-pr/SKILL.md), passing the exact reviewed head/tree/base, review/verification packet, Jira/spec, human decisions, permissions, and remaining repair budget. It owns push, template-preserving draft publication, and bounded CI monitoring.
+In `--local-only`, finish with local evidence and remaining decisions; do not call the publishing path. Otherwise read and execute [../draft-pr/SKILL.md](../draft-pr/SKILL.md), passing the exact reviewed head/tree/base, review/verification packet, issue key/spec, human decisions, permissions, and remaining repair budget. It owns push, template-preserving draft publication, and bounded CI monitoring.
 
 If CI exposes a deterministic in-scope defect, diagnose from its logs and evidence, use a remaining repair round, then repeat verification and fresh full-diff review **before** another normal push. Re-enter publication with the new candidate; do not let the draft publisher edit code. Keep the original absolute CI-monitoring deadline across repairs. If CI failures are unrelated, infrastructure-only, ambiguous, approval-held, or the budget is exhausted, retain the draft and report the evidence/blocker. No blind test reruns or workflow approval.
 

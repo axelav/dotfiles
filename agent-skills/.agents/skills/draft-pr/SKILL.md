@@ -26,7 +26,7 @@ Record the remote branch tip. Confirm the PR's head agrees with that remote tip 
 
 ## 2. Prepare a faithful PR body
 
-Read the actual repository title rules, PR template, and referenced required guidance. Use the issue tracker the repo documents. Resolve a key from supplied input, branch/commits, or the existing PR; verify the linked issue/intent when available. If a required key cannot be discovered, ask for it. Never invent a key, issue URL, Loom recording, screenshot, test pass, or reviewer sign-off.
+Read the actual repository title rules, PR template, and referenced required guidance. Use the issue tracker the repo documents. Resolve a key from supplied input, branch/commits, or the existing PR; verify the linked issue/intent when available. If a required key cannot be discovered, ask for it. Never invent a key, issue URL, recording, screenshot, test pass, or reviewer sign-off.
 
 Copy the template **without deleting, renaming, reordering, or replacing any heading/checklist**. Fill fields within it; explicitly mark non-applicable fields with reasons and unavailable required evidence as missing, not N/A. Tick creator boxes only for observed actions. Leave reviewer-only boxes untouched/unchecked; an agent's pre-review is not the non-author human sign-off.
 
@@ -34,7 +34,7 @@ Include problem/observable change, relevant blast radius, concise exact-head rev
 
 Mark tool-owned evidence prose with `<!-- branch-closeout:start -->` and `<!-- branch-closeout:end -->` inside one appropriate section. Keep the repository headings and checklists outside this block. Save the complete proposed body and the published/managed-block content in the local closeout state directory. For an existing draft, preserve human-written text and checklist changes; update only the previously recorded tool-owned block if unchanged by a human. Missing/conflicting markers or edited managed content requires approval before replacement. A missing local prior version is not permission to overwrite.
 
-**Axion rule discovered at installation:** title must be `<JIRA_KEY> - <concise summary>` per repository instructions, even though the current CI regex accepts a broader format. Use `pull_request_template.md` in full, including Change description, Jira link, Steps to QA, Loom Recording + Screenshots, PR Creator Checklist, and PR Reviewer Checklist. Missing Loom evidence stays explicit; it is not silently fabricated or exempted.
+**Do not rely on remembered repository rules.** Title formats, issue trackers, and template sections change; take them from the repository's current guidance and template on every invocation. When documented guidance is stricter than the title pattern CI accepts, follow the documented rule. Required evidence that is missing, such as an issue link, screenshot, or recording, stays explicit; it is not silently fabricated or exempted.
 
 In `--prepare-only`, return the body path, exact candidate/base/head, proposed safely quoted commands, and blockers, then stop with `prepared` status. This mode must not call any mutating Git/GitHub command.
 

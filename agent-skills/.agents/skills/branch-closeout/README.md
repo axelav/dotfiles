@@ -53,7 +53,7 @@ No approval, ready-for-review transition, merge/auto-merge, force-push, rebase/a
 
 ## Repository fidelity
 
-Each invocation reads current repo guidance, scripts, test configuration, workflow policy and PR template. For Axion: `<JIRA_KEY> - <concise summary>` and the complete root `pull_request_template.md`, preserving heading/checklist order. Only observed creator actions are checked; human reviewer boxes remain unchecked. Missing Loom/Jira evidence is explicit, never fabricated or silently exempted. Existing draft prose is preserved; synchronization updates only unchanged tool-owned evidence content.
+Each invocation reads current repo guidance, scripts, test configuration, workflow policy and PR template. Titles follow the repository's documented format, and the complete PR template is used with its heading/checklist order preserved. Only observed creator actions are checked; human reviewer boxes remain unchecked. Missing recording or issue evidence is explicit, never fabricated or silently exempted. Existing draft prose is preserved; synchronization updates only unchanged tool-owned evidence content.
 
 Local evidence and the finding ledger live under `git rev-parse --git-path branch-closeout`, outside the patch. They bind root/worktree, branch/base/merge-base, exact candidate, review coverage, findings/dispositions, test/smoke outcomes, repair budget, draft identity and CI observations. Resume revalidates identities instead of trusting cached green state.
 
