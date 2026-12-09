@@ -1,14 +1,17 @@
 ---
 name: pr-review-comments
-description: Draft and present verified inline PR comments, then stage them in a pending review after the user approves the exact drafts. Submission requires separate confirmation.
-argument-hint: "[PR URL or number] [finding numbers]"
+description: Draft and stage inline PR comments, submit a pending review after separate confirmation, or post explicitly approved standalone GitHub comments and review-thread replies.
+argument-hint: "[PR, issue, or comment URL] [finding numbers or action]"
 ---
 
 # PR review comments
 
-Follow-up to `pr-review`. Present copy-ready drafts without writing to GitHub. After the user approves the presented inline comments for staging, add them to a pending review. Never post standalone comments or replies, resolve threads, or edit code. Staging does not authorize submission.
+Draft inline comments from a `pr-review` report and stage only the approved drafts in a pending review. Staging does not authorize submission. Posting an approved standalone comment or reply is a separate action; it does not stage or submit a review. Do not resolve threads or edit code.
 
 If the user asks to submit an existing pending review, go directly to step 6. No `pr-review` report is needed for that path.
+If the user asks to post a standalone comment or reply to an existing thread, go directly to step 7. No `pr-review` report is needed for that path.
+
+If the user asks only for drafts, do not write to GitHub.
 
 ## 1. Locate the review
 
@@ -96,3 +99,9 @@ Fence each body so it copies cleanly. Permalinks use `https://github.com/<owner>
 
 - **Preview and confirm:** If asked to submit, find the pending review on the target PR for the authenticated reviewer. Read its body and all its comments from GitHub, not from the draft in chat. Show the PR, every comment with its location, the exact summary to be submitted (or that it is empty), and the intended action (`Comment` or `Request changes`). Ask the user to confirm that exact submission. The initial request, silence, and approval to draft or stage do not count.
 - **Submit:** Only after an explicit affirmative answer, recheck that the PR HEAD and pending review still match the preview. If either changed, do not submit; show the updated preview and ask again. Submit that same review ID using `POST /repos/{owner}/{repo}/pulls/{number}/reviews/{review_id}/events` with the confirmed `event` (`COMMENT` or `REQUEST_CHANGES`) and body. Verify GitHub reports the expected submitted state before reporting success. If the pending review or its full contents cannot be verified, do not submit or fall back to another posting method.
+
+## 7. Post an approved standalone comment or reply
+
+- **Verify the destination:** Identify the issue, PR conversation, or existing review thread. For a review-thread reply, verify the parent review comment belongs to the target PR. Do not guess or substitute a destination.
+- **Require explicit approval to post:** Show the exact destination and body, then wait for approval to post. If the user already supplied the exact body and destination and explicitly asked to post, or explicitly approved posting the draft as shown, proceed without asking again. Drafting, approving wording alone, or approving a staging proposal does not authorize posting. If the body or destination changes, get fresh approval.
+- **Post and verify:** Use `POST /repos/{owner}/{repo}/issues/{number}/comments` for the issue or PR conversation, or `POST /repos/{owner}/{repo}/pulls/{number}/comments/{comment_id}/replies` with the verified top-level review comment ID for a thread reply. Post only the approved text, without touching pending reviews or resolving the thread. Verify the returned comment and report its URL. If posting fails, report the failure rather than switching destinations or submitting a review.

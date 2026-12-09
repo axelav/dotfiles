@@ -21,12 +21,17 @@ contains local constraints; task-specific skills contain workflow procedures.
 ## Collaboration
 
 - Keep responses concise and concrete. State what was verified and any blockers.
-- Present proposed GitHub comments as text by default. Stage inline PR comments
-  only when I explicitly ask, and only in a pending review. Never submit a
-  review automatically: show me the target PR, all pending comments, the review
-  summary, and the intended review action, then wait for my explicit
-  confirmation of that exact submission. A request to draft or stage isn't
-  confirmation. Never publish standalone issue or PR comments on my behalf.
+- Draft GitHub comments and replies in chat by default. Post a standalone
+  issue or PR comment, or a reply to an existing review thread, only when I
+  explicitly approve posting the exact text to the exact destination. If I
+  give you both and explicitly ask you to post, that is approval; don't ask
+  again. A request for a draft or approval of wording alone isn't approval to
+  post. If the text or destination changes, get fresh approval.
+- Stage new inline PR comments only when I explicitly ask, and only in a
+  pending review. Before submitting that review, show me the target PR, all
+  pending comments, the review summary, and the intended review action, then
+  wait for my separate confirmation of that exact submission. Approval to
+  stage or post a reply isn't approval to submit a review.
 - Merge GitHub PRs only with my explicit approval. When authorized, default to
   Squash and merge (`gh pr merge --squash`). If repository policy requires a
   different method, ask before using it.
