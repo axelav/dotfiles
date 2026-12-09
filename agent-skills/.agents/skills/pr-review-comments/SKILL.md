@@ -1,14 +1,14 @@
 ---
 name: pr-review-comments
-description: Draft GitHub comments from a completed pr-review report and verify their anchors. Stage inline comments on explicit request. Submit a pending review only after explicit user confirmation of the exact submission.
+description: Draft and present verified inline PR comments, then stage them in a pending review after the user approves the exact drafts. Submission requires separate confirmation.
 argument-hint: "[PR URL or number] [finding numbers]"
 ---
 
 # PR review comments
 
-Follow-up to `pr-review`. By default, return copy-ready comments without changing anything on GitHub. Stage inline comments only on explicit request, and submit only through the confirmation step below. Never post standalone comments or replies, resolve threads, or edit code.
+Follow-up to `pr-review`. Present copy-ready drafts without writing to GitHub. After the user approves the presented inline comments for staging, add them to a pending review. Never post standalone comments or replies, resolve threads, or edit code. Staging does not authorize submission.
 
-If the user asks to submit an existing pending review, go directly to step 5. No `pr-review` report is needed for that path.
+If the user asks to submit an existing pending review, go directly to step 6. No `pr-review` report is needed for that path.
 
 ## 1. Locate the review
 
@@ -16,21 +16,21 @@ Use the most recent `pr-review` report in this conversation. If the user names f
 
 If no report is in context, ask for one rather than inventing findings. If the user supplies only a PR, offer to run `pr-review` first.
 
-Take the PR URL and reviewed HEAD from the report. Check that HEAD is still current:
+Take the PR URL and reviewed HEAD from the report. Record the current PR state, base tip, and HEAD:
 
 ```bash
-gh pr view <url> --json headRefOid,state --jq '{headRefOid, state}'
+gh pr view <url> --json baseRefOid,headRefOid,state
 ```
 
 If HEAD moved, say so, re-check each finding's location against the new HEAD, and mark any finding that no longer reproduces as stale instead of drafting it.
 
 ## 2. Verify each location
 
-A report's `path:line` is a claim, not a GitHub anchor. For each finding, confirm the line in the PR's HEAD version of the file:
+A report's `path:line` is a claim, not a GitHub anchor. Confirm the line in the pinned version for that side of the diff: HEAD for RIGHT, the merge base for LEFT. Inspect the relevant file in the PR diff:
 
 ```bash
-gh api "repos/<owner>/<repo>/contents/<path>?ref=<head-sha>" --jq .content | base64 -d | sed -n '<start>,<end>p'
-gh pr diff <url> -- <path>   # or filter `gh pr diff <url>` to the file
+gh api "repos/<owner>/<repo>/contents/<path>?ref=<side-sha>" --jq .content | base64 -d | sed -n '<start>,<end>p'
+gh pr diff <url>
 ```
 
 Pick the anchor that best shows the defect:
@@ -56,19 +56,19 @@ Write as a peer reviewer, in the user's voice, without mentioning AI or the revi
 Return, in order:
 
 ````markdown
-## Draft comments: <owner/repo>#<number>
+## Draft comments: [<owner/repo>#<number>](<PR URL>)
 
-Reviewed HEAD: `<sha>` (<current | moved to `<sha>`>)
+Reviewed HEAD: `<sha>` (<current | moved to `<sha>`>) · Current base tip: `<sha>`
 
-### 1. <finding title> — inline, `path:line` (RIGHT)
-<HEAD permalink to the line>
+### 1. <finding title> — inline, `path:line` (LEFT or RIGHT)
+<permalink to the anchored line at the SHA for that side>
 
 ```markdown
 <comment body>
 ```
 
 ### Human decisions
-#### A. <decision> — <inline `path:line` | reply to @author's thread on `path:line` | summary>
+#### A. <decision> — <inline `path:line` (LEFT or RIGHT) | reply to @author's thread on `path:line` | summary>
 
 ```markdown
 <comment body>
@@ -84,10 +84,15 @@ Reviewed HEAD: `<sha>` (<current | moved to `<sha>`>)
 - <stale or unverifiable finding and why>
 ````
 
-Fence each body so it copies cleanly. Permalinks use `https://github.com/<owner>/<repo>/blob/<head-sha>/<path>#L<start>[-L<end>]`. Omit empty sections.
+Fence each body so it copies cleanly. Permalinks use `https://github.com/<owner>/<repo>/blob/<side-sha>/<path>#L<start>[-L<end>]`. Omit empty sections.
 
-## 5. Stage or submit only on request
+## 5. Approve and stage inline comments
 
-- **Stage:** Only on explicit request, add the requested inline drafts to a pending review. When creating it via the GitHub API, omit `event` so it stays `PENDING`. Do not replace unrelated drafts or publish a comment as a fallback. Verify the review is pending and report what was staged.
+- **Present first:** Show the target PR, current HEAD and base tip, and each proposed inline comment's exact body and anchor (path, side, line or range). List which draft numbers or letters would be staged. Replies, file-level notes, and the top-level summary are not in the staging set. Unless the user asked for drafts only or no inline comments qualify, ask whether to stage the listed comments as a pending review without submitting.
+- **Wait for approval:** An explicit affirmative answer to that staging proposal, or an explicit request to stage an already presented subset as shown, authorizes that set. An initial request to stage before the drafts are shown, silence, or approval of wording alone does not. If the user revises any comment body or anchor, show the updated proposal and ask again before writing.
+- **Stage after approval:** Recheck that the PR is open and its HEAD, base tip, and approved anchors still match. If they changed, re-verify and present the new proposal for fresh approval; if the PR closed or verification fails, do not stage. Add only the approved inline comments against the approved HEAD. When creating a review via the API, omit `event` so it stays `PENDING`. Preserve any unrelated drafts; if the approved comments cannot be safely added, stop rather than replace drafts or publish comments. Verify that the approved comments are pending and report what was staged. Do not submit.
+
+## 6. Submit only after separate confirmation
+
 - **Preview and confirm:** If asked to submit, find the pending review on the target PR for the authenticated reviewer. Read its body and all its comments from GitHub, not from the draft in chat. Show the PR, every comment with its location, the exact summary to be submitted (or that it is empty), and the intended action (`Comment` or `Request changes`). Ask the user to confirm that exact submission. The initial request, silence, and approval to draft or stage do not count.
 - **Submit:** Only after an explicit affirmative answer, recheck that the PR HEAD and pending review still match the preview. If either changed, do not submit; show the updated preview and ask again. Submit that same review ID using `POST /repos/{owner}/{repo}/pulls/{number}/reviews/{review_id}/events` with the confirmed `event` (`COMMENT` or `REQUEST_CHANGES`) and body. Verify GitHub reports the expected submitted state before reporting success. If the pending review or its full contents cannot be verified, do not submit or fall back to another posting method.
