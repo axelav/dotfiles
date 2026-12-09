@@ -50,7 +50,9 @@ Run a correctness reviewer for every PR in scope, including drafts. Add at most 
 | Changed user-facing interaction | Accessibility: affected keyboard, focus, and assistive-technology behavior |
 | Changed dependency/runtime baseline or explicitly requested freshness check | Dependency support and compatibility using pinned versions; not a routine upgrade audit |
 
-Choose the highest-risk lens by credible impact. Name any material risk left unreviewed; choosing one lens is not evidence the others passed. For low-risk diffs use only correctness. Reviewers use the session's default model and work independently; dispatch them in parallel when there are two.
+Choose the highest-risk lens by credible impact. Name any material risk left unreviewed; choosing one lens is not evidence the others passed. For low-risk diffs use only correctness. Reviewers work independently; dispatch them in parallel when there are two.
+
+In OMP, set `agent: "reviewer"` on the correctness review's `task` item. Omit `model` so OMP uses that agent's configured route. Do not switch the main session model or change the specialist's routing. If the required `reviewer` agent is unavailable, report incomplete coverage; do not substitute a different agent.
 
 Supply the pinned SHAs, changed-file list, full diff or artifact, relevant commits, intent/rules sources, and assigned scope. Each reviewer inspects the surrounding code and directly affected consumers, and accounts for every assigned file.
 
@@ -87,6 +89,8 @@ Severity: `critical` is an exploitable security breach, irreversible data loss, 
 
 Wait for all required reviewer reports. Verify findings against the pinned code and deduplicate by cause and affected contract. A failed or missing reviewer, unreviewed changed file or material risk, or failed thread retrieval is incomplete coverage, not a pass. Return one disposition per supplied prior ID; a missing or `unverified` disposition is also incomplete. Mark an item `resolved` only with positive evidence of the required outcome, not because the old line disappeared. If it is `still present`, reference the current finding or human decision rather than repeating it.
 
+For each reviewer, report the resolved model from execution metadata, including thinking level when available. In OMP, use the completed task result's `model` attribute or the structured result's `resolvedModelIdentity` or `resolvedModel` and `resolvedThinkingLevel`. If the model is not exposed, report `unknown`; do not infer it from the requested agent, role alias, or main session.
+
 Give each confirmed finding a disposition independent of severity:
 
 - **Before merge** — merging is unsafe or violates a material requirement for the intended scope.
@@ -101,7 +105,9 @@ Return:
 ## PR review: [<owner/repo>#<number> — <title>](<PR URL>)
 
 Reviewed HEAD: `<sha>` · Base tip: `<sha>` · Merge base: `<sha>`
-Reviewers: correctness[, <specialist lens>]
+Reviewers:
+- Correctness — model: `<resolved model and thinking level, if known | unknown>`
+- <specialist lens, if assigned> — model: `<resolved model and thinking level, if known | unknown>`
 
 ### Actionable findings
 1. **[high · before merge] title** — `path:line`
