@@ -6,6 +6,8 @@ modelRoles:
   smol: openai-codex/gpt-6-luna:off
   web: openai-codex/gpt-6-luna:medium
   default: openai-codex/gpt-6.2-sol:high
+disabledExtensions:
+  - "extension-module:tool-summaries"
 extensionRenderers:
   transcriptPresenters: true
 dev:

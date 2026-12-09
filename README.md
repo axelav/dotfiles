@@ -106,10 +106,12 @@ to close it. `Ctrl+Space`, then `Ctrl+G`, opens lazygit in the same style.
 ## OMP tool summaries
 
 The native extension in `omp/.omp/agent/extensions/tool-summaries/` describes
-long built-in Bash and Eval calls in the main interactive transcript. Install
-with `stow --no-folding --target="$HOME" omp --verbose`, then restart OMP.
-`config.yml` enables `extensionRenderers.transcriptPresenters` and selects the
-authenticated `tiny` role (`openai-codex/gpt-6-luna:low`).
+long built-in Bash and Eval calls in the main interactive transcript. It is
+disabled in `config.yml`. To opt in on a compatible OMP version, remove
+`extension-module:tool-summaries` from `disabledExtensions`, install with
+`stow --no-folding --target="$HOME" omp --verbose`, and restart OMP.
+The configuration enables transcript presenters and selects the authenticated
+`tiny` role (`openai-codex/gpt-6-luna:low`).
 
 Descriptions run asynchronously; they never delay or replace tool execution.
 Collapsed cards show intended actions, not verified outcomes or safety judgments.
