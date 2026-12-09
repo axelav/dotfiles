@@ -34,6 +34,7 @@ tui:
 composer:
   shape: band
   providerIcon: false
+  predictions: false
 advisor:
   enabled: true
   maxNotesPerUpdate: 2
@@ -50,6 +51,8 @@ retry:
       - openai/*
 display:
   showTokenUsage: true
+  toolActivity: concise
+  showTurnTime: true
 hideThinkingBlock: false
 steeringMode: one-at-a-time
 compaction:
