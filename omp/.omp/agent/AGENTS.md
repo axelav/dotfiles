@@ -43,6 +43,10 @@ contains local constraints; task-specific skills contain workflow procedures.
 - Use a dedicated Git worktree for repository changes by default. Create or reuse
   one before editing; do not work in the primary checkout unless I explicitly
   instruct otherwise.
+- Reuse the checked-out branch in a dedicated worktree. When authorized to
+  publish, use the same branch name on the remote unless I explicitly request
+  another. If the checked-out branch name should not be published, stop before
+  pushing.
 - Commit verified logical units incrementally without waiting for a separate
   request. Sign every commit.
 - Use concise, lowercase Conventional Commit messages: `type(scope): description`.
