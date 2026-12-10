@@ -28,4 +28,7 @@ link-url = true
 
 keybind = global:ctrl+grave_accent=toggle_quick_terminal
 
+# Herdr stopgap: send Ctrl+Space (CSI u), then g to open Go To and / to search.
+keybind = super+alt+g=text:\x1b[32;5ug/
+
 quick-terminal-position = center
