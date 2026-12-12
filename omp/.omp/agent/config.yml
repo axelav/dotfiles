@@ -1,11 +1,12 @@
 defaultThinkingLevel: medium
 modelRoles:
-  slow: openai-codex/gpt-6.2-astra:xhigh
+  slow: openai-codex/gpt-6.3-astra:xhigh
   tiny: openai-codex/gpt-6-luna:low
   advisor: openai-codex/gpt-6-luna:medium
   smol: openai-codex/gpt-6-luna:off
   web: openai-codex/gpt-6-luna:medium
   default: openai-codex/gpt-6.2-sol:high
+  vision: openai-codex/gpt-6.3-astra:auto
 disabledExtensions:
   - "extension-module:tool-summaries"
 extensionRenderers:
