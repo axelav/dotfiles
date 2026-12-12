@@ -312,6 +312,32 @@ require("lazy").setup({
           show = {
             statusline = false,
           },
+          on_open = function(win)
+            -- Zoom inherits the Zen hooks, but already has its own badge.
+            if win.opts.width == 0 then
+              return
+            end
+            local text = "▍ zen "
+            win.meta.zen_badge = Snacks.win({
+              text = text,
+              width = vim.api.nvim_strwidth(text),
+              height = 1,
+              row = 0,
+              col = -1,
+              zindex = win.opts.zindex + 1,
+              border = "none",
+              backdrop = false,
+              enter = false,
+              focusable = false,
+              wo = { winhighlight = "NormalFloat:Comment" },
+            })
+          end,
+          on_close = function(win)
+            local badge = win.meta.zen_badge
+            if badge then
+              badge:close()
+            end
+          end,
         },
       },
     },
