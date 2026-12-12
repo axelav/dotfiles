@@ -60,3 +60,5 @@ hideThinkingBlock: false
 steeringMode: one-at-a-time
 compaction:
   experimentalContextManagement: true
+spelling:
+  autocomplete: smollm
